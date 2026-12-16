@@ -29,9 +29,7 @@ jobs:
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
       - uses: shikanime-labs/actions/checkout@8144b45cf1aed7ee09337cbca6b7d94b4693ef5e # v9
         with:
-          github-token:
-            ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN
-            }}
+          github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
         with:
           password: ${{ secrets.GITHUB_TOKEN }}
@@ -39,9 +37,7 @@ jobs:
           username: ${{ github.actor }}
       - uses: shikanime-labs/actions/nix/setup@8144b45cf1aed7ee09337cbca6b7d94b4693ef5e # v9
         with:
-          github-token:
-            ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN
-            }}
+          github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - id: direnv
         uses: shikanime-labs/actions/direnv@8144b45cf1aed7ee09337cbca6b7d94b4693ef5e # v9
       - id: skaffold
@@ -49,9 +45,7 @@ jobs:
         with:
           push: ${{ inputs.push }}
       - name: Save manifest
-        run:
-          "mkdir -p artifacts\ncat > artifacts/skaffold-manifest.yaml
-          <<'MANIFEST_EOF'\n$SKAFFOLD_MANIFEST\nMANIFEST_EOF\n"
+        run: "mkdir -p artifacts\ncat > artifacts/skaffold-manifest.yaml <<'MANIFEST_EOF'\n$SKAFFOLD_MANIFEST\nMANIFEST_EOF\n"
         shell: bash
         env:
           SKAFFOLD_MANIFEST: ${{ steps.skaffold.outputs.manifest }}
@@ -82,9 +76,7 @@ jobs:
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
       - uses: shikanime-labs/actions/checkout@8144b45cf1aed7ee09337cbca6b7d94b4693ef5e # v9
         with:
-          github-token:
-            ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN
-            }}
+          github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
         with:
           password: ${{ secrets.GITHUB_TOKEN }}
@@ -92,9 +84,7 @@ jobs:
           username: ${{ github.actor }}
       - uses: shikanime-labs/actions/nix/setup@8144b45cf1aed7ee09337cbca6b7d94b4693ef5e # v9
         with:
-          github-token:
-            ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN
-            }}
+          github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - id: direnv
         uses: shikanime-labs/actions/direnv@8144b45cf1aed7ee09337cbca6b7d94b4693ef5e # v9
       - uses: shikanime-labs/actions/skaffold/integration@8144b45cf1aed7ee09337cbca6b7d94b4693ef5e # v9
@@ -117,13 +107,9 @@ jobs:
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
       - uses: shikanime-labs/actions/checkout@8144b45cf1aed7ee09337cbca6b7d94b4693ef5e # v9
         with:
-          github-token:
-            ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN
-            }}
+          github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - uses: shikanime-labs/actions/nix/setup@8144b45cf1aed7ee09337cbca6b7d94b4693ef5e # v9
         with:
-          github-token:
-            ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN
-            }}
+          github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - id: setup-profiles-jobs
         uses: shikanime-labs/actions/skaffold/setup-profiles-jobs@8144b45cf1aed7ee09337cbca6b7d94b4693ef5e # v9

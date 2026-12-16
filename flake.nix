@@ -67,29 +67,25 @@
         git-hooks.flakeModule
         treefmt-nix.flakeModule
       ];
-      perSystem =
-        { pkgs, ... }:
-        {
-          devenv = {
-            shells = {
-              default = {
-                imports = [
-                  devlib.devenvModules.go
-                  devlib.devenvModules.git
-                  devlib.devenvModules.nix
-                  devlib.devenvModules.shell
-                  devlib.devenvModules.shikanime-studio
-                ];
+      perSystem = { pkgs, ... }: {
+        devenv = {
+          shells = {
+            default = {
+              imports = [
+                devlib.devenvModules.go
+                devlib.devenvModules.git
+                devlib.devenvModules.nix
+                devlib.devenvModules.shell
+                devlib.devenvModules.shikanime-studio
+              ];
 
-                github.workflows.skaffold.enable = true;
+              github.workflows.skaffold.enable = true;
 
-                packages = [
-                  pkgs.skaffold
-                ];
-              };
+              packages = [ pkgs.skaffold ];
             };
           };
         };
+      };
       systems = [
         "x86_64-linux"
         "aarch64-linux"
