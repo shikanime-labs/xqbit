@@ -76,10 +76,7 @@
                 devlib.devenvModules.git
                 devlib.devenvModules.nix
                 devlib.devenvModules.shell
-                devlib.devenvModules.shikanime-studio
               ];
-
-              github.workflows.skaffold.enable = true;
 
               packages = [ pkgs.skaffold ];
             };
