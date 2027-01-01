@@ -68,11 +68,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798405347,
-        "narHash": "sha256-t9p4jLseUaiJS6x4ebq/wDb/d5omLT8EQeUsGVXgtQI=",
+        "lastModified": 1798774514,
+        "narHash": "sha256-LqJ7cLah1+X0W+xXjS0l3h61RdA83k2fb9CGRspsdig=",
         "owner": "shikanime-labs",
         "repo": "devlib",
-        "rev": "56977b1b21c25232e5c7e20db5402c7fead24765",
+        "rev": "067ebc59718000aca283d64d9fe5537adb1e76ec",
         "type": "github"
       },
       "original": {
@@ -206,7 +206,7 @@
       },
       "original": {
         "owner": "cachix",
-        "ref": "devenv-2.35",
+        "ref": "devenv-2.36",
         "repo": "nix",
         "type": "github"
       }
@@ -239,11 +239,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1798613536,
-        "narHash": "sha256-rI7bDbY2rfK1YowuoHYtnbwXe7WD2nwa+HBCUgoArbw=",
+        "lastModified": 1798699736,
+        "narHash": "sha256-xQAWkXG5n1Reh5VymMyQsbUHhemRqeKTVYo7jw7jr1o=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "c844c734907996d0ba3628f9b4815934b41e6248",
+        "rev": "2996381a2e5e795cb45c4fa0d24255d4684a71f1",
         "type": "github"
       },
       "original": {
@@ -313,11 +313,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796276933,
-        "narHash": "sha256-E2C564piKu5af5zZVZh2xQjz/eH45Dj8o8xRGfzT5L0=",
+        "lastModified": 1798583734,
+        "narHash": "sha256-/fq1kkwCDiBaVTppsQ7Ql3ksjweIrF8PG2Phs+OlS7c=",
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "rev": "6a8b297e5511e51b6da5b6c72de8ff85aba1dcaf",
+        "rev": "92832c14a6cf82a569141f2b3399acf114c16d33",
         "type": "github"
       },
       "original": {
