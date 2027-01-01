@@ -40,6 +40,16 @@ jobs:
     uses: $/.github/workflows/nix.yaml
     with:
       cachix-name: shikanime-labs
+  skaffold:
+    if: ${{ needs.status.outputs.built != 'true' }}
+    needs:
+      - status
+    permissions:
+      contents: read
+      packages: write
+    secrets:
+      OPERATOR_PRIVATE_KEY: ${{ secrets.OPERATOR_PRIVATE_KEY }}
+    uses: $/.github/workflows/skaffold.yaml
   promote:
     if: ${{ github.ref == 'refs/heads/main' && !failure() && !cancelled() }}
     needs:
@@ -82,13 +92,3 @@ jobs:
           github-token: ${{ steps.createGithubAppToken.outputs.token }}
           ref: ${{ github.ref_name }}
           repo: ${{ github.repository }}
-  skaffold:
-    if: ${{ needs.status.outputs.built != 'true' }}
-    needs:
-      - status
-    permissions:
-      contents: read
-      packages: write
-    secrets:
-      OPERATOR_PRIVATE_KEY: ${{ secrets.OPERATOR_PRIVATE_KEY }}
-    uses: $/.github/workflows/skaffold.yaml
